@@ -1,0 +1,23 @@
+# Portafolio servido desde el PC servidor por el Cloudflare Tunnel:
+#   https://andreavalorbravo.andormdevs.com -> http://andreavalor-portfolio:80
+# Publicar cambios: docker compose up -d --build
+name: andreavalor-portfolio
+
+services:
+  web:
+    build: .
+    image: andreavalor-portfolio:local
+    container_name: andreavalor-portfolio
+    restart: unless-stopped
+    networks:
+      - tunnel
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+networks:
+  tunnel:
+    external: true
