@@ -1,0 +1,26 @@
+# Claves, credenciales y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+secrets*
+
+# Herramientas
+.netlify/
+.vscode/
+.idea/
+node_modules/
+
+# Sistema y temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.bak
+*.tmp
