@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RUNBOX · Andrea Valor</title>
+<meta name="description" content="Esquiva los bloques y llega al final de los tres niveles. Juego hecho por Andrea Valor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RUNBOX">
+<meta property="og:description" content="Esquiva los bloques y llega al final. Se juega en el navegador.">
+<meta property="og:url" content="https://andreavalorbravo.andormdevs.com/runbox/">
+<meta property="og:image" content="https://andreavalorbravo.andormdevs.com/runbox/runbox.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230084ff'/%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:RB;font-weight:100;src:url(roboto-thin.woff2) format("woff2")}
+  @font-face{font-family:RB;font-weight:400;src:url(roboto-regular.woff2) format("woff2")}
+  @font-face{font-family:RB;font-weight:500;src:url(roboto-medium.woff2) format("woff2")}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;overflow:hidden;background:#e2e2e2;font-family:RB,Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  /* --u = 1 px del lienzo original de 800x600 */
+  .t{position:absolute;left:50%;top:50%;white-space:nowrap;line-height:1;color:#000;
+     transform:translate(-50%,-50%) translate(calc(var(--x,0)*var(--u)),calc(var(--y)*var(--u)));font-size:max(var(--min,0px),calc(var(--s)*var(--u)))}
+  .thin{font-weight:100}.med{font-weight:500}
+  .screen{position:fixed;inset:0;background:#fff;display:none}
+  [data-state=menu] #menu,[data-state=credits] #credits{display:block}
+  button.t{width:calc(166*var(--u));height:calc(56*var(--u));min-width:120px;min-height:44px;border:0;border-radius:4px;background:#e3e3e3;color:#323232;--min:17px;font-family:inherit;font-weight:400;cursor:pointer}
+  button.t:hover{background:#dadada}button.t:active{background:#b2b2b2}
+  button.t:focus-visible{outline:3px solid #0084ff;outline-offset:3px}
+  #score{--y:-82;--s:50;--min:40px;color:#c2c2c3;pointer-events:none}
+  [data-state=menu] #score,[data-state=credits] #score{display:none}
+  #done{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+  #done .t{opacity:0}
+  [data-state=complete] #done{animation:in .5s cubic-bezier(.333,0,.667,1) forwards}
+  [data-state=complete] #done .t{animation:in .75s cubic-bezier(.333,0,.667,1) forwards}
+  @keyframes in{to{opacity:1}}
+  .hint{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding:0 16px;text-align:center;font-size:15px;line-height:1.4;color:#555}
+  .back{position:absolute;left:10px;top:max(6px,env(safe-area-inset-top));padding:10px;font-size:15px;color:#555;text-decoration:none}
+  .back:hover{color:#0068c9;text-decoration:underline}
+  [data-lang=en] .es,[data-lang=es] .en{display:none}
+  .touch{display:none}
+  @media (hover:none) and (pointer:coarse){.touch{display:inline}.keys{display:none}}
+</style>
+</head>
+<body data-lang="es" data-state="menu">
+<canvas id="c"></canvas>
+<div id="score" class="t thin">0</div>
+<div id="done">
+  <div class="t thin" style="--y:-23;--s:70">LEVEL</div>
+  <div class="t thin" style="--y:27;--s:37.8;font-weight:500">COMPLETE</div>
+</div>
+<main id="menu" class="screen">
+  <a class="back" href="/#proyectos">← Andrea Valor Bravo</a>
+  <div class="t thin" style="--y:-125;--s:50">WELCOME TO</div>
+  <h1 class="t med" style="--y:-11;--s:82;color:#0084ff">RUNBOX</h1>
+  <button id="start" class="t" type="button" style="--y:140;--s:22">START</button>
+  <p class="hint">
+    <span class="keys"><span class="es">Esquiva los bloques con A y D o con las flechas ← →</span><span class="en">Dodge the blocks with A and D or the ← → arrows</span></span>
+    <span class="touch"><span class="es">Esquiva los bloques: mantén pulsado el lado izquierdo o derecho de la pantalla</span><span class="en">Dodge the blocks: hold the left or right side of the screen</span></span>
+  </p>
+</main>
+<section id="credits" class="screen">
+  <a class="back" href="/#proyectos">← Andrea Valor Bravo</a>
+  <div class="t thin" style="--y:-125;--s:50">THANKS FOR PLAYING!</div>
+  <div class="t med" style="--y:-11;--s:20">MADE BY:</div>
+  <div class="t thin" style="--y:43;--s:50">ANDREA VALOR</div>
+  <button id="quit" class="t" type="button" style="--y:160;--s:22">QUIT</button>
+</section>
+<noscript>RUNBOX necesita JavaScript / needs JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>
