@@ -42,6 +42,7 @@
   nav ul a:hover{color:var(--ink)}
   .lang{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
   @media (max-width:720px){ nav ul{display:none} }
+  @media (max-width:920px){ nav .nav-certs{display:none} }
 
   header.hero{padding:48px 0 40px}
   .hero .wrap{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
@@ -169,6 +170,8 @@
   ul.awards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
   ul.awards li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
   ul.awards .pic{aspect-ratio:4/3;background:var(--accent-soft);display:grid;place-items:center;position:relative}
+  ul.awards.certs{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  ul.awards.certs .pic img{object-position:top}
   ul.awards .pic .ico{font-size:52px;opacity:.85}
   ul.awards .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
   ul.awards .pic.duo{display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:10px 12px 6px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--accent) 22%,transparent),var(--accent-soft) 70%)}
@@ -233,6 +236,7 @@
       <li><a href="#experiencia"><span class="es">Trayectoria</span><span class="en">Background</span></a></li>
       <li><a href="#habilidades"><span class="es">Habilidades</span><span class="en">Skills</span></a></li>
       <li><a href="#premios"><span class="es">Premios</span><span class="en">Awards</span></a></li>
+      <li class="nav-certs"><a href="#certificados"><span class="es">Certificados</span><span class="en">Certificates</span></a></li>
       <li><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></li>
     </ul>
     <button class="lang" id="langBtn" type="button" aria-label="Cambiar idioma / Change language">EN</button>
@@ -447,7 +451,7 @@
         </article>
         <div class="res-grid" style="grid-template-columns:1fr">
           <a class="res video" href="runbox/">
-            <div class="thumb"><img src="runbox/runbox.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+            <div class="thumb"><img src="runbox/partida.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
             <div class="lbl"><b><span class="es">Jugar</span><span class="en">Play</span></b><small><span class="es">En el ordenador o en el móvil, sin instalar nada</span><span class="en">On your computer or phone, nothing to install</span></small></div>
           </a>
         </div>
@@ -585,6 +589,28 @@
   </div>
 </section>
 
+<section id="certificados">
+  <div class="wrap">
+    <h2><span class="es">Certificados</span><span class="en">Certificates</span></h2>
+    <ul class="awards certs">
+      <li>
+        <div class="pic"><img src="img/certificado-ia.webp" alt="Certificado de asistencia al curso de iniciación al desarrollo con IA, de BIG school y MoureDev" loading="lazy"></div>
+        <div class="txt"><span class="es">Iniciación al desarrollo con IA</span><span class="en">Introduction to AI-assisted development</span></div>
+        <span class="year"><span class="es">BIG school y MoureDev · 4 horas · octubre de 2026</span><span class="en">BIG school and MoureDev · 4 hours · October 2026</span></span>
+        <a class="alink" href="img/certificado-ia.webp" data-zoom="img/certificado-ia.webp" data-alt="Certificado de iniciación al desarrollo con IA"><span class="es">Ver certificado →</span><span class="en">View certificate (Spanish) →</span></a>
+      </li>
+      <li>
+        <div class="pic"><img src="img/certificado-aws.webp" alt="Certificado de finalización de Fundamentos de AWS: Cloud, Serverless y Operación, de Commit Academy" loading="lazy"></div>
+        <div class="txt"><span class="es">Fundamentos de AWS: Cloud, Serverless y Operación</span><span class="en">AWS Fundamentals: Cloud, Serverless and Operations</span></div>
+        <span class="year"><span class="es">Commit Academy · con examen · septiembre de 2026</span><span class="en">Commit Academy · exam passed · September 2026</span></span>
+        <a class="alink" href="https://www.commitacademy.io/app/verify-certificate/cert_wErTAs4xdO" target="_blank" rel="noopener"><span class="es">Verificar certificado →</span><span class="en">Verify certificate →</span></a>
+        <a class="alink" href="https://quepuedococinar.andormdevs.com/" target="_blank" rel="noopener"><span class="es">Mi proyecto: ¿Qué puedo cocinar? →</span><span class="en">My project: ¿Qué puedo cocinar? (Spanish) →</span></a>
+        <a class="alink" href="https://d12g1l8a1j3jy3.cloudfront.net/" target="_blank" rel="noopener"><span class="es">Versión original en AWS →</span><span class="en">Original version on AWS →</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section id="contacto">
   <div class="wrap">
     <h2><span class="es">Contacto</span><span class="en">Contact</span></h2>
@@ -631,11 +657,11 @@
     lbPdf.classList.toggle('on', !!pdf); if (pdf) lbPdf.href = pdf;
     lb.classList.add('on');
   }
-  document.querySelector('ul.awards').addEventListener('click', e => {
+  document.querySelectorAll('ul.awards').forEach(ul => ul.addEventListener('click', e => {
     if (e.target.tagName === 'IMG') openLb(e.target.src, e.target.alt);
-  });
+  }));
   document.querySelectorAll('[data-zoom]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); openLb(a.dataset.zoom, 'Póster del TFG Robot Elyo', a.dataset.pdf);
+    e.preventDefault(); openLb(a.dataset.zoom, a.dataset.alt || 'Póster del TFG Robot Elyo', a.dataset.pdf);
   }));
   lb.addEventListener('click', e => { if (e.target !== lbPdf && !lbPdf.contains(e.target)) lb.classList.remove('on'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
