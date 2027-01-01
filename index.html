@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andrea Valor Bravo · Software Engineer · IoT, Robótica, IA y Big Data</title>
-<meta name="description" content="Andrea Valor Bravo, ingeniera de software especializada en IoT y robótica, IA y Big Data, apps multiplataforma (Flutter) y backend. Proyectos, premios y contacto.">
-<meta property="og:title" content="Andrea Valor Bravo · Software Engineer · IoT, Robótica, IA y Big Data">
-<meta property="og:description" content="Apps multiplataforma con Flutter y backend con Node.js, Spring Boot, Docker y AWS.">
-<meta property="og:type" content="website">
+<title>Andrea Valor Bravo · Ingeniera de software · Apps, webs y robótica</title>
+<meta name="description" content="Ingeniera de software. Desarrollo apps y webs con su backend, y las conecto con robots y dispositivos IoT. Proyectos, experiencia, premios y contacto.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Andrea Valor Bravo · Portafolio">
-<meta property="og:title" content="Andrea Valor Bravo · Software Engineer · IoT, Robótica, IA y Big Data">
-<meta property="og:description" content="Andrea Valor Bravo, ingeniera de software especializada en IoT y robótica, IA y Big Data, apps multiplataforma (Flutter) y backend. Proyectos, premios y contacto.">
+<meta property="og:title" content="Andrea Valor Bravo · Ingeniera de software · Apps, webs y robótica">
+<meta property="og:description" content="Ingeniera de software. Desarrollo apps y webs con su backend, y las conecto con robots y dispositivos IoT. Proyectos, experiencia, premios y contacto.">
 <meta property="og:url" content="https://andreavalorbravo.andormdevs.com/">
 <link rel="canonical" href="https://andreavalorbravo.andormdevs.com/">
-<meta property="og:image" content="https://andreavalorbravo.andormdevs.com/img/og-image.jpg">
+<meta property="og:image" content="https://andreavalorbravo.andormdevs.com/img/og-image.jpg?v=20270101">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
@@ -87,7 +84,8 @@
   .card .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
   .card h3{margin:0;font-size:19px;line-height:1.3}
   .card p{margin:0;color:var(--muted);font-size:15.5px}
-  .card .award{color:var(--ink);font-weight:600;font-size:14.5px}
+  .card .award{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:4px 13px 4px 10px;border-radius:999px;font-size:14px;font-weight:700;color:#fde68a;background:color-mix(in srgb,#facc15 14%,transparent);border:1px solid color-mix(in srgb,#facc15 50%,transparent)}
+  @media (max-width:480px){ .card .award{font-size:12.5px;gap:5px;padding:4px 10px 4px 8px} }
   .card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;font-size:15px;font-weight:600}
   .card .links a{text-decoration:none}
   .card.soon{border-style:dashed}
@@ -128,7 +126,7 @@
   dialog.fa-story h3{margin:0 30px 12px 0;color:var(--accent)}
   dialog.fa-story p{margin:0 0 12px;line-height:1.65}
   .fa-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:15px}
-  @media (max-width:820px){ .feature-body{grid-template-columns:1fr} .res-grid{grid-auto-rows:150px} }
+  @media (max-width:820px){ .feature-body{grid-template-columns:1fr} .res-grid{grid-auto-rows:minmax(150px,auto)} }
   .about{display:grid;gap:22px}
   .about-text{margin:0;color:var(--ink);font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:46ch;font-weight:500}
   .about-text b{color:var(--accent)}
@@ -172,6 +170,18 @@
   ul.awards .pic{aspect-ratio:4/3;background:var(--accent-soft);display:grid;place-items:center;position:relative}
   ul.awards.certs{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
   ul.awards.certs .pic img{object-position:top}
+  ul.awards.certs li{display:grid;grid-template-columns:clamp(110px,44%,200px) 1fr;align-content:start;column-gap:16px;padding:14px 16px 14px 14px}
+  ul.awards.certs .pic{grid-column:1;grid-row:1 / 3;align-self:start;border-radius:8px;overflow:hidden}
+  ul.awards.certs .txt{grid-column:2;grid-row:1;align-self:end;padding:0 0 4px}
+  ul.awards.certs .year{grid-column:2;grid-row:2;align-self:start;padding:0}
+  ul.awards.certs .links{grid-column:1 / -1;grid-row:3;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}
+  ul.awards.certs .alink{margin:0}
+  ul.awards:not(.certs){grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+  @media (min-width:821px){
+    ul.awards:not(.certs){grid-template-columns:repeat(3,1fr)}
+    ul.awards:not(.certs) .pic{aspect-ratio:auto;height:220px}
+  }
+  ul.awards:not(.certs) li:last-child .pic img{object-position:50% 12%}
   ul.awards .pic .ico{font-size:52px;opacity:.85}
   ul.awards .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
   ul.awards .pic.duo{display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:10px 12px 6px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--accent) 22%,transparent),var(--accent-soft) 70%)}
@@ -194,6 +204,14 @@
   .copy-link:hover{color:var(--accent)}
   .contact .btn .ico{width:18px;height:18px;flex:none}
   button.btn{cursor:pointer;font-family:inherit}
+  .hice{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px;display:grid;gap:5px}
+  .hice li::marker{color:var(--accent)}
+  .card p b,.mia b{color:var(--ink)}
+  .card.side{display:grid;grid-template-columns:1.1fr 1fr;gap:0;padding:0}
+  .card.side .cover{margin:0;border-bottom:0}
+  .card.side .body{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px}
+  @media (max-width:820px){ .card.side{grid-template-columns:1fr} }
+  ul.awards .mia{margin:-6px 16px 14px;font-size:14px;line-height:1.45;color:var(--muted)}
   footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
   [data-lang="en"] .es, [data-lang="es"] .en{display:none !important}
@@ -251,18 +269,15 @@
       <h1>Andrea Valor Bravo</h1>
       <ul class="role">
         <li>Software Engineer</li>
-        <li><span class="es">IoT &amp; Robótica</span><span class="en">IoT &amp; Robotics</span></li>
-        <li><span class="es">IA &amp; Big Data</span><span class="en">AI &amp; Big Data</span></li>
+        <li><span class="es">Apps y webs</span><span class="en">Apps and websites</span></li>
+        <li><span class="es">Robótica e IoT</span><span class="en">Robotics and IoT</span></li>
       </ul>
-      <p class="lead">
-        <span class="es">Ingeniera informática (UPV). Apps multiplataforma, videojuegos, frontend, backend, robots y dispositivos IoT.</span>
-        <span class="en">Computer engineer (UPV). Cross-platform apps, video games, frontend, backend, robots and IoT devices.</span>
-      </p>
+      <p class="lead"><span class="es">Desarrollo apps y webs con su backend, y las conecto con robots y dispositivos IoT. Ingeniera informática por la UPV, con 18 meses de experiencia en empresa.</span><span class="en">I build apps and websites with their backend, and connect them to robots and IoT devices. Computer engineer (UPV) with 18 months of industry experience.</span></p>
       <p class="status"><span class="dot" aria-hidden="true"></span><span class="es">Disponible</span><span class="en">Available</span></p>
       <div class="btns">
         <a class="btn primary" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">See projects</span></a>
-        <a class="btn cv es" href="cv-es.pdf?v=2" download>Descargar CV</a>
-        <a class="btn cv en" href="cv-en.pdf?v=2" download>Download CV</a>
+        <a class="btn cv es" href="cv-es.pdf?v=3" download>Descargar CV</a>
+        <a class="btn cv en" href="cv-en.pdf?v=3" download>Download CV</a>
         <a class="btn" href="sobre-mi.html"><span class="es">Sobre mí</span><span class="en">About me</span></a>
         <a class="btn" href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
       </div>
@@ -272,7 +287,7 @@
 
 <section id="proyectos">
   <div class="wrap">
-    <h2><span class="es">Proyectos</span><span class="en">Projects</span></h2>
+    <h2><span class="es">Proyectos destacados</span><span class="en">Featured projects</span></h2>
     <div class="feature">
       <div class="feature-head"><span class="es">Robot móvil adaptativo con control sensorial multimodal · Trabajo Fin de Grado</span><span class="en">Adaptive mobile robot with multimodal sensory control · Bachelor's thesis</span></div>
       <div class="feature-body">
@@ -292,10 +307,11 @@
             </svg>
             <img class="contain" src="img/tfg.png" alt="Robot Elyo" onload="this.previousElementSibling.remove()" onerror="this.remove()">
           </div>
-          <span class="tag"><span class="es">TFG · Premiado</span><span class="en">Thesis · Award-winning</span></span>
+          <span class="tag"><span class="es">Trabajo Fin de Grado</span><span class="en">Bachelor's Thesis</span></span>
           <h3><a class="title-link" href="elyo.html">Robot Elyo</a></h3>
           <p><span class="es">Robot que se controla con ondas cerebrales, voz, mirada, gestos o mando.</span><span class="en">A robot controlled by brain waves, voice, gaze, gestures or a gamepad.</span></p>
-          <p class="award"><span class="es">Premio al Mejor TFG 2024–2025</span><span class="en">Best Thesis Award 2024–2025</span></p>
+          <p><span class="es"><b>Lo más difícil:</b> elegir el hardware y diseñar la comunicación entre el robot, la app y los sensores.</span><span class="en"><b>The hardest part:</b> choosing the hardware and designing how the robot, the app and the sensors communicate.</span></p>
+          <p class="award"><span aria-hidden="true">🏆</span><span class="es">Premio al Mejor TFG 2024–2025</span><span class="en">Best Thesis Award 2024–2025</span></p>
           <div class="chips"><span>Raspberry Pi</span><span>Arduino</span><span>Flask</span><span>EEG</span><span>Flutter</span></div>
         </article>
         <div class="res-grid">
@@ -324,53 +340,6 @@
     </div>
 
     <div class="feature">
-      <div class="feature-head"><span class="es">Mis webs y apps · Andorm Devs</span><span class="en">My websites and apps · Andorm Devs</span></div>
-      <div class="feature-body">
-        <article class="card main">
-          <div class="cover">
-            <img src="img/andormdevs.jpg" alt="Andorm Devs" loading="lazy">
-          </div>
-          <span class="tag"><span class="es">Webs y apps</span><span class="en">Websites and apps</span></span>
-          <h3><a class="title-link" href="https://andormdevs.com/" target="_blank" rel="noopener">Andorm Devs</a></h3>
-          <p><span class="es">Aquí voy subiendo las webs y apps que hago. Puedes verlas funcionando y descargar las que son para el ordenador.</span><span class="en">This is where I put the websites and apps I make. You can see them running and download the ones for your computer.</span></p>
-        </article>
-        <div class="res-grid" style="grid-auto-rows:auto;grid-template-rows:1fr auto">
-          <a class="res wide" href="https://quva.andormdevs.com/" target="_blank" rel="noopener">
-            <div class="thumb"><img src="img/quva.jpg" alt="" style="object-position:left top" loading="lazy"></div>
-            <div class="lbl"><b>Quva ↗</b><small><span class="es">Una de las webs publicadas</span><span class="en">One of the published websites</span></small></div>
-          </a>
-          <a class="res wide" href="https://andormdevs.com/" target="_blank" rel="noopener">
-            <div class="lbl"><b><span class="es">Ver todos los proyectos ↗</span><span class="en">See all the projects ↗</span></b><small>andormdevs.com</small></div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="feature-head"><span class="es">Asistente personal con IA local · Deimos</span><span class="en">Personal assistant with local AI · Deimos</span></div>
-      <div class="feature-body">
-        <article class="card main">
-          <div class="cover">
-            <img class="contain" src="img/deimos.webp" alt="Logo de Deimos / Deimos logo" loading="lazy">
-          </div>
-          <span class="tag"><span class="es">IA · Panel web y terminal</span><span class="en">AI · Web panel and terminal</span></span>
-          <h3><a class="title-link" href="https://github.com/andreavalorbravo-dev/deimos" target="_blank" rel="noopener">Deimos</a></h3>
-          <p><span class="es">Asistente para Windows con la IA dentro del propio PC. Conversa, abre programas, busca archivos y guarda recordatorios, desde un panel web o la terminal.</span><span class="en">A Windows assistant whose AI runs on your own PC. It chats, opens apps, finds files and saves reminders, from a web panel or the terminal.</span></p>
-          <div class="chips"><span>Python</span><span>FastAPI</span><span>WebSockets</span><span>Ollama</span><span>SQLite</span><span>JavaScript</span></div>
-        </article>
-        <div class="res-grid" style="grid-auto-rows:auto;grid-template-rows:1fr auto">
-          <a class="res wide" href="https://github.com/andreavalorbravo-dev/deimos" target="_blank" rel="noopener">
-            <div class="thumb"><img src="img/deimos-panel.webp" alt="" style="object-position:left top" loading="lazy"></div>
-            <div class="lbl"><b><span class="es">Código en GitHub ↗</span><span class="en">Code on GitHub ↗</span></b><small><span class="es">Cómo está hecho y cómo se instala</span><span class="en">How it works and how to install it (Spanish)</span></small></div>
-          </a>
-          <a class="res wide" href="https://andormdevs.com/#deimos" target="_blank" rel="noopener">
-            <div class="lbl"><b><span class="es">Descargar para Windows ↗</span><span class="en">Download for Windows ↗</span></b><small><span class="es">Gratis, en andormdevs.com</span><span class="en">Free, at andormdevs.com</span></small></div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
       <div class="feature-head"><span class="es">Robot humanoide controlado por ondas cerebrales (EEG) · GROMEP UPV</span><span class="en">Humanoid robot controlled by brain waves (EEG) · GROMEP UPV</span></div>
       <div class="feature-body">
         <article class="card main">
@@ -390,7 +359,8 @@
           </div>
           <span class="tag">EEG · <span class="es">Robótica</span><span class="en">Robotics</span></span>
           <h3><a class="title-link" href="eeg.html"><span class="es">Robot humanoide controlado por EEG</span><span class="en">EEG-controlled humanoid robot</span></a></h3>
-          <p><span class="es">Proyecto de equipo con la UPV · 2022.</span><span class="en">Team project with UPV · 2022.</span></p>
+          <p><span class="es">Proyecto de equipo con la UPV, 2022.</span><span class="en">Team project with UPV, 2022.</span></p>
+          <p><span class="es"><b>Mi parte:</b> programé el robot, el casco EEG y la placa Arduino que los conecta.</span><span class="en"><b>My part:</b> I programmed the robot, the EEG headset and the Arduino board that links them.</span></p>
           <div class="links"><a href="eeg.html"><span class="es">Cómo funciona →</span><span class="en">How it works →</span></a></div>
         </article>
         <div class="press-grid">
@@ -406,76 +376,30 @@
     </div>
 
     <div class="feature">
-      <div class="feature-head"><span class="es">Videojuego · Fallen Angel · 2.º premio concurso de videojuegos EPSA · UPV Alcoy</span><span class="en">Video game · Fallen Angel · 2nd prize, EPSA video game contest · UPV Alcoy</span></div>
-      <div class="feature-body">
-        <article class="card main">
-          <div class="cover fa-cover">
-            <img class="contain" src="img/fallen-angel.png" alt="Pantalla de título de Fallen Angel / Fallen Angel title screen">
-          </div>
-          <span class="tag"><span class="es">Videojuego · 2.º premio</span><span class="en">Video game · 2nd prize</span></span>
-          <h3>Fallen Angel</h3>
-          <p><span class="es">Videojuego con historia propia, inspirado en el Libro de Enoc. Hecho con Gamesonomy · 2021.</span><span class="en">Video game with an original story inspired by the Book of Enoch. Built with Gamesonomy · 2021.</span></p>
-          <p class="award"><span class="es">2.º premio, concurso de videojuegos EPSA (UPV Alcoy)</span><span class="en">2nd prize, EPSA video game contest (UPV Alcoy)</span></p>
-          <div class="chips"><span>Gamesonomy</span><span class="es">Historia original</span><span class="en">Original story</span><span class="es">Diseño de juego</span><span class="en">Game design</span></div>
-        </article>
-        <div class="res-grid">
-          <button class="res wide fa-story-open" type="button">
-            <div class="thumb fa-story-thumb">
-              <p><span class="es">«Tras la caída de Lucifer, se produjo una segunda rebelión de ángeles…»</span><span class="en">“After the fall of Lucifer, a second rebellion of angels broke out…”</span></p>
-            </div>
-            <div class="lbl"><b><span class="es">Historia</span><span class="en">Story</span></b><small><span class="es">Semyazza, líder de los Vigilantes, desafía al cielo por amor · Leer completa</span><span class="en">Semyazza, leader of the Watchers, defies heaven for love · Read it</span></small></div>
-          </button>
-          <a class="res video" href="https://youtu.be/5vgmWdXIIWE" target="_blank" rel="noopener">
-            <div class="thumb"><img src="img/fallen-angel-video.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
-            <div class="lbl"><b><span class="es">Vídeo</span><span class="en">Video</span></b><small><span class="es">El juego en acción</span><span class="en">The game in action</span></small></div>
-          </a>
-          <a class="res" href="https://web.archive.org/web/20210509140656/https://appinventor.blogs.upv.es/concurso-gamesonomy/sexta-edicion-online-marzo-2021/premiados-modalidad-gamesonomy/" target="_blank" rel="noopener">
-            <div class="thumb"><img src="img/fallen-angel-premio.jpg" alt="Presentación de Fallen Angel en el concurso de videojuegos de la EPSA (UPV Alcoy)" style="object-position:60% 45%" loading="lazy"></div>
-            <div class="lbl"><b><span class="es">Lista de premiados</span><span class="en">Winners list</span></b><small><span class="es">Concurso de videojuegos EPSA ↗</span><span class="en">EPSA video game contest ↗</span></small></div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="feature-head"><span class="es">Videojuego · RUNBOX · Juégalo en el navegador</span><span class="en">Video game · RUNBOX · Play it in your browser</span></div>
+      <div class="feature-head"><span class="es">Mis webs y apps · Andorm Devs</span><span class="en">My websites and apps · Andorm Devs</span></div>
       <div class="feature-body">
         <article class="card main">
           <div class="cover">
-            <img src="runbox/runbox.jpg" alt="RUNBOX" loading="lazy">
+            <img src="img/andormdevs.jpg" alt="Andorm Devs" loading="lazy">
           </div>
-          <span class="tag"><span class="es">Videojuego</span><span class="en">Video game</span></span>
-          <h3><a class="title-link" href="runbox/">RUNBOX</a></h3>
-          <p><span class="es">Esquiva los bloques y llega al final de los tres niveles. Lo hice con Unity y ahora se puede jugar en el navegador.</span><span class="en">Dodge the blocks and reach the end of all three levels. I made it with Unity, and now it runs in the browser.</span></p>
-          <div class="chips"><span>Unity</span><span>C#</span><span>three.js</span><span>JavaScript</span></div>
+          <span class="tag"><span class="es">Webs y apps</span><span class="en">Websites and apps</span></span>
+          <h3><a class="title-link" href="https://andormdevs.com/" target="_blank" rel="noopener">Andorm Devs</a></h3>
+          <p><span class="es">Aquí voy subiendo las webs y apps que hago. Puedes verlas funcionando y descargar las que son para el ordenador.</span><span class="en">This is where I put the websites and apps I make. You can see them running and download the ones for your computer.</span></p>
         </article>
-        <div class="res-grid" style="grid-template-columns:1fr">
-          <a class="res video" href="runbox/">
-            <div class="thumb"><img src="runbox/partida.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
-            <div class="lbl"><b><span class="es">Jugar</span><span class="en">Play</span></b><small><span class="es">En el ordenador o en el móvil, sin instalar nada</span><span class="en">On your computer or phone, nothing to install</span></small></div>
+        <div class="res-grid" style="grid-auto-rows:auto;grid-template-rows:1fr auto auto">
+          <a class="res wide" href="https://quva.andormdevs.com/" target="_blank" rel="noopener">
+            <div class="thumb"><img src="img/quva.jpg?v=20270101" alt="" style="object-position:left top" loading="lazy"></div>
+            <div class="lbl"><b>Quva ↗</b><small><span class="es">Una de las webs publicadas</span><span class="en">One of the published websites</span></small></div>
+          </a>
+          <a class="res wide" href="https://quepuedococinar.andormdevs.com/" target="_blank" rel="noopener">
+            <div class="lbl"><b>¿Qué puedo cocinar? ↗</b><small><span class="es">Ideas de recetas con lo que tienes en casa</span><span class="en">Recipe ideas with what you have at home (Spanish)</span></small></div>
+          </a>
+          <a class="res wide" href="https://andormdevs.com/" target="_blank" rel="noopener">
+            <div class="lbl"><b><span class="es">Ver todos los proyectos ↗</span><span class="en">See all the projects ↗</span></b><small>andormdevs.com</small></div>
           </a>
         </div>
       </div>
     </div>
-
-    <dialog class="fa-story" id="faStory" aria-labelledby="faStoryTitle">
-      <button class="fa-close" type="button" aria-label="Cerrar / Close">✕</button>
-      <h3 id="faStoryTitle"><span class="es">Fallen Angel · La historia</span><span class="en">Fallen Angel · The story</span></h3>
-      <div class="es">
-        <p>Tras la caída de Lucifer, se produjo una segunda rebelión de ángeles. La lideró Semyazza, un ángel guardián enviado a la Tierra junto con otros doscientos ángeles para velar por la seguridad de los seres humanos: los Vigilantes.</p>
-        <p>Después de unos años protegiendo a los humanos, gran parte de los ángeles se sintieron atraídos por la belleza de las mujeres mortales, aunque tenían prohibido relacionarse con los seres humanos.</p>
-        <p>Todo empezó cuando su líder, Semyazza, se acercó a un río y vio en la orilla a una hermosa mujer que se hacía llamar Adara. Al verla, sintió un fuerte deseo hacia ella y, decidido, cruzó el río hasta donde estaba. Movidos por el deseo, Semyazza y Adara quebrantaron las normas para estar juntos.</p>
-        <p>Pasaron tres años hasta que el resto de los ángeles, los que no estaban en la Tierra, descubrieron los pecados de los Vigilantes. El castigo llegó de la mano de Yahweh y sus secuaces, los Bolgos, los Gálatos y los Pantros: mataron a las mujeres mortales que tenían una relación con los Vigilantes, incluida Adara, y a sus hijos, los Nephilim.</p>
-        <p>Lleno de rabia, Semyazza le clavó su espada en la pierna a Yahweh en un intento de acabar con él. Fue inútil: Yahweh se levantó como si nada y mandó a Semyazza directo al Infierno, junto con el resto de los ángeles que pecaron.</p>
-      </div>
-      <div class="en">
-        <p>After the fall of Lucifer, a second rebellion of angels broke out. It was led by Semyazza, a guardian angel sent to Earth with two hundred other angels to watch over the safety of human beings: the Watchers.</p>
-        <p>After some years protecting humans, many of the angels became drawn to the beauty of mortal women, even though they were forbidden to have any relationship with human beings.</p>
-        <p>It all began when their leader, Semyazza, came to a river and saw, on its bank, a beautiful woman who called herself Adara. Seeing her, he felt a strong desire for her and, determined, crossed the river to reach her. Driven by desire, Semyazza and Adara broke the rules to be together.</p>
-        <p>Three years passed before the rest of the angels, those who were not on Earth, found out about the Watchers' sins. Punishment came at the hands of Yahweh and his henchmen, the Bolgos, the Gálatos and the Pantros: they killed the mortal women who were with the Watchers, Adara among them, and their children, the Nephilim.</p>
-        <p>Full of rage, Semyazza drove his sword into Yahweh's leg in an attempt to end him. It was useless: Yahweh rose as if nothing had happened and sent Semyazza straight to Hell, together with the rest of the angels who had sinned.</p>
-      </div>
-    </dialog>
   </div>
 </section>
 
@@ -490,7 +414,14 @@
         <div>
           <h3><span class="es">Técnica Desarrolladora IT</span><span class="en">IT Developer</span></h3>
           <p class="org">ACTECO, Productos y Servicios S.L. · Ibi</p>
-          <p><span class="es">Apps multiplataforma y ERP corporativo.</span><span class="en">Cross-platform apps and corporate ERP.</span></p>
+          <p><span class="es">Apps con Flutter y .NET MAUI y mejoras en el ERP de la empresa, en un equipo de cuatro programadores en el que cada persona llevaba sus módulos. Entré en prácticas mientras terminaba la carrera.</span><span class="en">Flutter and .NET MAUI apps and improvements to the company ERP, in a team of four developers, each in charge of their own modules. I joined as an intern while finishing my degree.</span></p>
+          <ul class="hice">
+            <li><span class="es">Empecé desde cero el módulo de incidencias en planta del ERP y desarrollé la parte de notificarlas.</span><span class="en">Started the ERP's plant incident module from scratch and developed the incident reporting part.</span></li>
+            <li><span class="es">Desarrollé módulos para gestionar los dispositivos de la empresa y su asignación a la plantilla.</span><span class="en">Developed modules to manage company devices and their assignment to staff.</span></li>
+            <li><span class="es">Trabajé en la conexión entre el ERP y el CRM (Salesforce).</span><span class="en">Worked on connecting the ERP with the CRM (Salesforce).</span></li>
+            <li><span class="es">Incorporé a las apps la previsualización de documentos multimedia.</span><span class="en">Added multimedia document previews to the apps.</span></li>
+            <li><span class="es">Resolví incidencias y peticiones de varios departamentos con Jira.</span><span class="en">Solved issues and requests from several departments through Jira.</span></li>
+          </ul>
         </div>
       </div>
       <div class="item">
@@ -534,18 +465,125 @@
   </div>
 </section>
 
+<section id="mas-proyectos">
+  <div class="wrap">
+    <h2><span class="es">Más proyectos</span><span class="en">More projects</span></h2>
+    <div class="feature">
+      <div class="feature-head"><span class="es">App de gimnasio · GymnAs</span><span class="en">Gym app · GymnAs</span></div>
+      <article class="card side">
+        <div class="cover"><img class="contain" src="img/gymnas.png" alt="Logo de GymnAs" loading="lazy"></div>
+        <div class="body">
+        <span class="tag"><span class="es">App Android · En desarrollo</span><span class="en">Android app · In progress</span></span>
+        <h3>GymnAs</h3>
+        <p><span class="es">Para apuntar las rutinas del gimnasio: ejercicios, calendario, avisos y progreso. Nació de una necesidad y de ella salió el reto de 15 apps en 15 días.</span><span class="en">For logging gym routines: exercises, calendar, reminders and progress. It was born out of a need and sparked the 15 apps in 15 days challenge.</span></p>
+        <div class="chips"><span>Flutter</span><span>SQLite</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="es">Asistente personal con IA local · Deimos</span><span class="en">Personal assistant with local AI · Deimos</span></div>
+      <div class="feature-body">
+        <article class="card main">
+          <div class="cover"><img class="contain" src="img/deimos.webp" alt="Logo de Deimos" loading="lazy"></div>
+          <span class="tag"><span class="es">IA local</span><span class="en">Local AI</span></span>
+          <h3><a class="title-link" href="https://github.com/andreavalorbravo-dev/deimos" target="_blank" rel="noopener">Deimos</a></h3>
+          <p><span class="es">Asistente para Windows con la IA dentro del propio PC. Conversa, abre programas, busca archivos y guarda recordatorios.</span><span class="en">A Windows assistant whose AI runs on your own PC. It chats, opens apps, finds files and saves reminders.</span></p>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>Ollama</span><span>SQLite</span></div>
+        </article>
+        <div class="res-grid" style="grid-auto-rows:auto;grid-template-rows:1fr auto">
+          <a class="res wide" href="https://github.com/andreavalorbravo-dev/deimos" target="_blank" rel="noopener">
+            <div class="thumb"><img src="img/deimos-panel.webp" alt="" style="object-position:left top" loading="lazy"></div>
+            <div class="lbl"><b><span class="es">Código en GitHub ↗</span><span class="en">Code on GitHub ↗</span></b><small><span class="es">Cómo está hecho y cómo se instala</span><span class="en">How it works and how to install it (Spanish)</span></small></div>
+          </a>
+          <a class="res wide" href="https://andormdevs.com/#deimos" target="_blank" rel="noopener">
+            <div class="lbl"><b><span class="es">Descargar para Windows ↗</span><span class="en">Download for Windows ↗</span></b><small><span class="es">Gratis, en andormdevs.com</span><span class="en">Free, at andormdevs.com</span></small></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="es">Videojuego · Fallen Angel</span><span class="en">Video game · Fallen Angel</span></div>
+      <div class="feature-body">
+        <article class="card main">
+          <div class="cover fa-cover"><img class="contain" src="img/fallen-angel.png" alt="Pantalla de título de Fallen Angel" loading="lazy"></div>
+          <span class="tag"><span class="es">Videojuego</span><span class="en">Video game</span></span>
+          <h3>Fallen Angel</h3>
+          <p><span class="es">Videojuego con historia propia, inspirado en el Libro de Enoc.</span><span class="en">Video game with an original story inspired by the Book of Enoch.</span></p>
+          <p class="award"><span aria-hidden="true">🏆</span><span class="es">2.º premio · Concurso EPSA 2021</span><span class="en">2nd prize · EPSA contest 2021</span></p>
+          <div class="chips"><span>Gamesonomy</span><span>Krita</span></div>
+        </article>
+        <div class="res-grid">
+          <button class="res wide fa-story-open" type="button">
+            <div class="thumb fa-story-thumb">
+              <p><span class="es">«Tras la caída de Lucifer, se produjo una segunda rebelión de ángeles…»</span><span class="en">“After the fall of Lucifer, a second rebellion of angels broke out…”</span></p>
+            </div>
+            <div class="lbl"><b><span class="es">Historia</span><span class="en">Story</span></b><small><span class="es">Semyazza, líder de los Vigilantes, desafía al cielo por amor · Leer completa</span><span class="en">Semyazza, leader of the Watchers, defies heaven for love · Read it</span></small></div>
+          </button>
+          <a class="res video" href="https://youtu.be/5vgmWdXIIWE" target="_blank" rel="noopener">
+            <div class="thumb"><img src="img/fallen-angel-video.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+            <div class="lbl"><b><span class="es">Vídeo</span><span class="en">Video</span></b><small><span class="es">El juego en acción</span><span class="en">The game in action</span></small></div>
+          </a>
+          <a class="res" href="https://web.archive.org/web/20210509140656/https://appinventor.blogs.upv.es/concurso-gamesonomy/sexta-edicion-online-marzo-2021/premiados-modalidad-gamesonomy/" target="_blank" rel="noopener">
+            <div class="thumb"><img src="img/fallen-angel-premio.jpg" alt="Presentación de Fallen Angel en el concurso de videojuegos de la EPSA (UPV Alcoy)" style="object-position:60% 45%" loading="lazy"></div>
+            <div class="lbl"><b><span class="es">Lista de premiados</span><span class="en">Winners list</span></b><small><span class="es">Concurso de videojuegos EPSA ↗</span><span class="en">EPSA video game contest ↗</span></small></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-head"><span class="es">Videojuego · RUNBOX · Juégalo en el navegador</span><span class="en">Video game · RUNBOX · Play it in your browser</span></div>
+      <div class="feature-body">
+        <article class="card main">
+          <div class="cover"><img src="runbox/runbox.jpg" alt="RUNBOX" loading="lazy"></div>
+          <span class="tag"><span class="es">Videojuego</span><span class="en">Video game</span></span>
+          <h3><a class="title-link" href="runbox/">RUNBOX</a></h3>
+          <p><span class="es">Esquiva los bloques y llega al final de los tres niveles. Lo hice con Unity y ahora se juega en el navegador.</span><span class="en">Dodge the blocks and reach the end of all three levels. Made with Unity, now playable in the browser.</span></p>
+          <div class="chips"><span>Unity</span><span>C#</span><span>three.js</span></div>
+        </article>
+        <div class="res-grid" style="grid-template-columns:1fr">
+          <a class="res video" href="runbox/">
+            <div class="thumb"><img src="runbox/partida.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div>
+            <div class="lbl"><b><span class="es">Jugar</span><span class="en">Play</span></b><small><span class="es">En el ordenador o en el móvil, sin instalar nada</span><span class="en">On your computer or phone, nothing to install</span></small></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="fa-story" id="faStory" aria-labelledby="faStoryTitle">
+      <button class="fa-close" type="button" aria-label="Cerrar / Close">✕</button>
+      <h3 id="faStoryTitle"><span class="es">Fallen Angel · La historia</span><span class="en">Fallen Angel · The story</span></h3>
+      <div class="es">
+        <p>Tras la caída de Lucifer, se produjo una segunda rebelión de ángeles. La lideró Semyazza, un ángel guardián enviado a la Tierra junto con otros doscientos ángeles para velar por la seguridad de los seres humanos: los Vigilantes.</p>
+        <p>Después de unos años protegiendo a los humanos, gran parte de los ángeles se sintieron atraídos por la belleza de las mujeres mortales, aunque tenían prohibido relacionarse con los seres humanos.</p>
+        <p>Todo empezó cuando su líder, Semyazza, se acercó a un río y vio en la orilla a una hermosa mujer que se hacía llamar Adara. Al verla, sintió un fuerte deseo hacia ella y, decidido, cruzó el río hasta donde estaba. Movidos por el deseo, Semyazza y Adara quebrantaron las normas para estar juntos.</p>
+        <p>Pasaron tres años hasta que el resto de los ángeles, los que no estaban en la Tierra, descubrieron los pecados de los Vigilantes. El castigo llegó de la mano de Yahweh y sus secuaces, los Bolgos, los Gálatos y los Pantros: mataron a las mujeres mortales que tenían una relación con los Vigilantes, incluida Adara, y a sus hijos, los Nephilim.</p>
+        <p>Lleno de rabia, Semyazza le clavó su espada en la pierna a Yahweh en un intento de acabar con él. Fue inútil: Yahweh se levantó como si nada y mandó a Semyazza directo al Infierno, junto con el resto de los ángeles que pecaron.</p>
+      </div>
+      <div class="en">
+        <p>After the fall of Lucifer, a second rebellion of angels broke out. It was led by Semyazza, a guardian angel sent to Earth with two hundred other angels to watch over the safety of human beings: the Watchers.</p>
+        <p>After some years protecting humans, many of the angels became drawn to the beauty of mortal women, even though they were forbidden to have any relationship with human beings.</p>
+        <p>It all began when their leader, Semyazza, came to a river and saw, on its bank, a beautiful woman who called herself Adara. Seeing her, he felt a strong desire for her and, determined, crossed the river to reach her. Driven by desire, Semyazza and Adara broke the rules to be together.</p>
+        <p>Three years passed before the rest of the angels, those who were not on Earth, found out about the Watchers' sins. Punishment came at the hands of Yahweh and his henchmen, the Bolgos, the Gálatos and the Pantros: they killed the mortal women who were with the Watchers, Adara among them, and their children, the Nephilim.</p>
+        <p>Full of rage, Semyazza drove his sword into Yahweh's leg in an attempt to end him. It was useless: Yahweh rose as if nothing had happened and sent Semyazza straight to Hell, together with the rest of the angels who had sinned.</p>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+
 <section id="habilidades">
   <div class="wrap">
     <h2><span class="es">Habilidades</span><span class="en">Skills</span></h2>
     <div class="skills">
-      <div><h3><span class="es">Lenguajes de programación</span><span class="en">Programming languages</span></h3><div class="chips"><span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>C#</span><span>Dart</span><span>Kotlin</span><span>C</span><span>C++</span><span>MATLAB</span><span>Haskell</span><span>Perl</span></div></div>
-      <div><h3><span class="es">Móvil y multiplataforma</span><span class="en">Mobile &amp; cross-platform</span></h3><div class="chips"><span>Android</span><span>Flutter</span><span>.NET MAUI</span></div></div>
-      <div><h3><span class="es">IoT y Robótica</span><span class="en">IoT &amp; Robotics</span></h3><div class="chips"><span>Arduino</span><span>Raspberry Pi</span><span>EEG (NeuroSky)</span><span>UART</span><span>ROBOTIS Bioloid</span><span>SCL (PLC)</span></div></div>
-      <div><h3><span class="es">IA y datos</span><span class="en">AI &amp; data</span></h3><div class="chips"><span>Machine Learning</span><span>TensorFlow</span><span>Pandas</span><span>OpenCV</span><span>Power BI</span><span>Tableau</span></div></div>
-      <div><h3>Backend</h3><div class="chips"><span>Node.js</span><span>Spring Boot</span><span>Java EE</span><span>Prisma</span><span>Flask</span><span class="es">API REST</span><span class="en">REST API</span></div></div>
-      <div><h3>Web</h3><div class="chips"><span>Angular</span><span>HTML</span><span>CSS</span><span>XML</span></div></div>
-      <div><h3><span class="es">Bases de datos</span><span class="en">Databases</span></h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>MongoDB</span></div></div>
-      <div><h3>Cloud &amp; DevOps</h3><div class="chips"><span>Docker</span><span>AWS</span><span>UNIX</span><span>Git</span></div></div>
+      <div><h3><span class="es">Apps y webs</span><span class="en">Apps and websites</span></h3><div class="chips"><span>Flutter</span><span>Dart</span><span>.NET MAUI</span><span>C#</span><span>Angular</span><span>HTML</span><span>CSS</span></div></div>
+      <div><h3>Backend</h3><div class="chips"><span>Java</span><span>Spring Boot</span><span>Java EE</span><span>Node.js</span><span>Python</span><span class="es">API REST</span><span class="en">REST APIs</span></div></div>
+      <div><h3><span class="es">Datos y nube</span><span class="en">Data and cloud</span></h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Docker</span><span>AWS</span><span>Git</span></div></div>
+      <div><h3><span class="es">Robótica e IoT</span><span class="en">Robotics and IoT</span></h3><div class="chips"><span>Arduino</span><span>Raspberry Pi</span><span>C</span><span>C++</span><span>OpenCV</span></div></div>
+      <div><h3><span class="es">Conocimientos básicos</span><span class="en">Basic knowledge</span></h3><div class="chips"><span>JavaScript</span><span>TypeScript</span><span>Kotlin</span><span>Flask</span><span>MongoDB</span><span>TensorFlow</span><span>Power BI</span></div></div>
+      <div><h3><span class="es">Idiomas</span><span class="en">Languages</span></h3><div class="chips"><span class="es">Español · nativo</span><span class="en">Spanish · native</span><span class="es">Valenciano · B2</span><span class="en">Valencian · B2</span><span class="es">Inglés · B2</span><span class="en">English · B2</span><span class="es">Francés · A2</span><span class="en">French · A2</span></div></div>
     </div>
   </div>
 </section>
@@ -564,12 +602,14 @@
         <div class="pic"><span class="ico" aria-hidden="true">🤖</span><img src="img/premio-ceabot.jpg" alt="Equipo en CEABOT" loading="lazy" onload="this.previousElementSibling.remove()" onerror="this.remove()"></div>
         <div class="txt"><span class="es">CEABOT · 1.º nacional</span><span class="en">CEABOT · 1st in Spain</span></div>
         <span class="year"><span class="es">Robótica · equipo · 2022</span><span class="en">Robotics · team · 2022</span></span>
+        <p class="mia"><span class="es"><b>Mi parte:</b> programé el robot de lucha y el control por ondas cerebrales.</span><span class="en"><b>My part:</b> I programmed the fighting robot and the brain-wave control.</span></p>
         <a class="alink" href="https://www.upv.es/noticias-upv/noticia-13759-ceabot-2022-es.html" target="_blank" rel="noopener"><span class="es">Noticia UPV →</span><span class="en">UPV news (Spanish) →</span></a>
       </li>
       <li>
         <div class="pic duo"><img src="img/eurobot-robot-1.webp" alt="Robot principal de GRO-BOT con brazo y cámara" loading="lazy"><img src="img/eurobot-robot-2.webp" alt="Robot secundario de GRO-BOT hecho con LEGO y lidar" loading="lazy"></div>
         <div class="txt"><span class="es">EUROBOT · 4.º nacional</span><span class="en">EUROBOT · 4th in Spain</span></div>
         <span class="year"><span class="es">Robótica · equipo · 2022</span><span class="en">Robotics · team · 2022</span></span>
+        <p class="mia"><span class="es"><b>Mi parte:</b> programé el movimiento del robot principal (LabVIEW y myRIO) y el robot auxiliar.</span><span class="en"><b>My part:</b> I programmed the main robot's drive system (LabVIEW and myRIO) and the auxiliary robot.</span></p>
         <a class="alink" href="https://www.youtube.com/watch?v=6P9GA_id2Wo" target="_blank" rel="noopener"><span class="es">Vídeo del evento →</span><span class="en">Event video →</span></a>
         <a class="alink" href="img/premio-eurobot.jpg" data-zoom="img/premio-eurobot.jpg"><span class="es">Póster GRO-BOT →</span><span class="en">GRO-BOT poster →</span></a>
       </li>
@@ -594,18 +634,22 @@
     <h2><span class="es">Certificados</span><span class="en">Certificates</span></h2>
     <ul class="awards certs">
       <li>
-        <div class="pic"><img src="img/certificado-ia.webp" alt="Certificado de asistencia al curso de iniciación al desarrollo con IA, de BIG school y MoureDev" loading="lazy"></div>
-        <div class="txt"><span class="es">Iniciación al desarrollo con IA</span><span class="en">Introduction to AI-assisted development</span></div>
-        <span class="year"><span class="es">BIG school y MoureDev · 4 horas · octubre de 2026</span><span class="en">BIG school and MoureDev · 4 hours · October 2026</span></span>
-        <a class="alink" href="img/certificado-ia.webp" data-zoom="img/certificado-ia.webp" data-alt="Certificado de iniciación al desarrollo con IA"><span class="es">Ver certificado →</span><span class="en">View certificate (Spanish) →</span></a>
-      </li>
-      <li>
         <div class="pic"><img src="img/certificado-aws.webp" alt="Certificado de finalización de Fundamentos de AWS: Cloud, Serverless y Operación, de Commit Academy" loading="lazy"></div>
         <div class="txt"><span class="es">Fundamentos de AWS: Cloud, Serverless y Operación</span><span class="en">AWS Fundamentals: Cloud, Serverless and Operations</span></div>
         <span class="year"><span class="es">Commit Academy · con examen · septiembre de 2026</span><span class="en">Commit Academy · exam passed · September 2026</span></span>
+        <div class="links">
         <a class="alink" href="https://www.commitacademy.io/app/verify-certificate/cert_wErTAs4xdO" target="_blank" rel="noopener"><span class="es">Verificar certificado →</span><span class="en">Verify certificate →</span></a>
         <a class="alink" href="https://quepuedococinar.andormdevs.com/" target="_blank" rel="noopener"><span class="es">Mi proyecto: ¿Qué puedo cocinar? →</span><span class="en">My project: ¿Qué puedo cocinar? (Spanish) →</span></a>
         <a class="alink" href="https://d12g1l8a1j3jy3.cloudfront.net/" target="_blank" rel="noopener"><span class="es">Versión original en AWS →</span><span class="en">Original version on AWS →</span></a>
+        </div>
+      </li>
+      <li>
+        <div class="pic"><img src="img/certificado-ia.webp" alt="Certificado de asistencia al curso de iniciación al desarrollo con IA, de BIG school y MoureDev" loading="lazy"></div>
+        <div class="txt"><span class="es">Iniciación al desarrollo con IA</span><span class="en">Introduction to AI-assisted development</span></div>
+        <span class="year"><span class="es">BIG school y MoureDev · 4 horas · octubre de 2026</span><span class="en">BIG school and MoureDev · 4 hours · October 2026</span></span>
+        <div class="links">
+        <a class="alink" href="img/certificado-ia.webp" data-zoom="img/certificado-ia.webp" data-alt="Certificado de iniciación al desarrollo con IA"><span class="es">Ver certificado →</span><span class="en">View certificate (Spanish) →</span></a>
+        </div>
       </li>
     </ul>
   </div>
@@ -614,7 +658,7 @@
 <section id="contacto">
   <div class="wrap">
     <h2><span class="es">Contacto</span><span class="en">Contact</span></h2>
-    <p class="sub"><span class="es">¿Tienes un proyecto o una oferta? Escríbeme y hablamos.</span><span class="en">Have a project or a role in mind? Get in touch.</span></p>
+    <p class="sub"><span class="es">Busco un puesto de desarrollo de apps o webs, y también me interesan la robótica, los videojuegos y la tecnología para el deporte. En remoto, híbrido o con jornada intensiva cerca de Alcoy.</span><span class="en">I'm looking for an app or web development role, and I'm also interested in robotics, video games and sports technology. Remote, hybrid or on a continuous morning schedule near Alcoy.</span></p>
     <div class="contact">
       <div class="mail-col">
         <button class="btn primary" type="button" id="mailBtn" aria-expanded="false" aria-controls="mailOpts">andrea.valorbravo@gmail.com</button>
