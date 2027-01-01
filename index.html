@@ -207,10 +207,8 @@
   .hice{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px;display:grid;gap:5px}
   .hice li::marker{color:var(--accent)}
   .card p b,.mia b{color:var(--ink)}
-  .card.side{display:grid;grid-template-columns:1.1fr 1fr;gap:0;padding:0}
-  .card.side .cover{margin:0;border-bottom:0}
-  .card.side .body{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px}
-  @media (max-width:820px){ .card.side{grid-template-columns:1fr} }
+  .phones{grid-auto-rows:auto;align-content:center}
+  .phones .thumb{flex:none;aspect-ratio:1280/2480}
   ul.awards .mia{margin:-6px 16px 14px;font-size:14px;line-height:1.45;color:var(--muted)}
   footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
@@ -470,15 +468,25 @@
     <h2><span class="es">Más proyectos</span><span class="en">More projects</span></h2>
     <div class="feature">
       <div class="feature-head"><span class="es">App de gimnasio · GymnAs</span><span class="en">Gym app · GymnAs</span></div>
-      <article class="card side">
+      <div class="feature-body">
+      <article class="card main">
         <div class="cover"><img class="contain" src="img/gymnas.png" alt="Logo de GymnAs" loading="lazy"></div>
-        <div class="body">
         <span class="tag"><span class="es">App Android · En desarrollo</span><span class="en">Android app · In progress</span></span>
         <h3>GymnAs</h3>
         <p><span class="es">Para apuntar las rutinas del gimnasio: ejercicios, calendario, avisos y progreso. Nació de una necesidad y de ella salió el reto de 15 apps en 15 días.</span><span class="en">For logging gym routines: exercises, calendar, reminders and progress. It was born out of a need and sparked the 15 apps in 15 days challenge.</span></p>
         <div class="chips"><span>Flutter</span><span>SQLite</span></div>
-        </div>
       </article>
+        <div class="res-grid phones">
+          <a class="res phone" href="img/gymnas-ejercicios.jpg" data-zoom="img/gymnas-ejercicios.jpg" data-alt="Pantalla de ejercicios de GymnAs">
+            <div class="thumb"><img src="img/gymnas-ejercicios.jpg" alt="" loading="lazy"></div>
+            <div class="lbl"><b><span class="es">Ejercicios</span><span class="en">Exercises</span></b><small><span class="es">Series, peso y notas</span><span class="en">Sets, weight and notes</span></small></div>
+          </a>
+          <a class="res phone" href="img/gymnas-progreso.jpg" data-zoom="img/gymnas-progreso.jpg" data-alt="Pantalla de progreso de GymnAs">
+            <div class="thumb"><img src="img/gymnas-progreso.jpg" alt="" loading="lazy"></div>
+            <div class="lbl"><b><span class="es">Progreso</span><span class="en">Progress</span></b><small><span class="es">Cómo sube el peso</span><span class="en">Weight over time</span></small></div>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="feature">
